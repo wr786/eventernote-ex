@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.1
+// @version      0.18.2
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1000,7 +1000,7 @@
   }
 
   function getParticipationTier(count) {
-    return [[200, "ruby"], [150, "diamond"], [100, "black-gold"], [50, "gold"], [20, "silver"], [0, "bronze"]]
+    return [[200, "ruby"], [150, "diamond"], [100, "black-gold"], [50, "gold"], [20, "silver"], [10, "copper"], [0, "bronze"]]
       .find(([minimum]) => count >= minimum)[1];
   }
 
@@ -1324,6 +1324,9 @@
       }
       [data-enpl-tier="bronze"] {
         --enpl-metal-ink: #61351e; --enpl-metal-start: #f3d5b6; --enpl-metal-end: #cd9564; --enpl-metal-edge: #b77c4f; --enpl-metal-accent: #a3683e;
+      }
+      [data-enpl-tier="copper"] {
+        --enpl-metal-ink: #68351f; --enpl-metal-start: #f6d2bd; --enpl-metal-end: #d99472; --enpl-metal-edge: #b87550; --enpl-metal-accent: #a65f3e;
       }
       [data-enpl-tier="silver"] {
         --enpl-metal-ink: #3c4859; --enpl-metal-start: #f5f7fb; --enpl-metal-end: #c1cbd9; --enpl-metal-edge: #a1adbd; --enpl-metal-accent: #7d8a9e;
