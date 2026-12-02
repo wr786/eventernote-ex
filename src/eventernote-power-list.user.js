@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.9
+// @version      0.18.10
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1178,7 +1178,7 @@
         border-radius: 9px;
         color: var(--enpl-metal-ink);
         background: var(--enpl-badge-finish, linear-gradient(120deg, var(--enpl-metal-start), var(--enpl-metal-end)));
-        box-shadow: inset 0 0 0 1px var(--enpl-metal-edge), inset 0 1px 0 var(--enpl-metal-sheen, rgba(255, 255, 255, .25));
+        box-shadow: var(--enpl-badge-frame, inset 0 0 0 1px var(--enpl-metal-edge), inset 0 1px 0 rgba(255, 255, 255, .25));
         font-weight: 600;
         letter-spacing: .01em;
         line-height: 1.4;
@@ -1189,7 +1189,7 @@
       @media (hover: hover) {
         a.enpl-metal-chip:hover {
           filter: brightness(1.035);
-          box-shadow: inset 0 0 0 1px var(--enpl-metal-edge), inset 0 1px 0 var(--enpl-metal-hover-sheen, rgba(255, 255, 255, .5)), 0 2px 5px rgba(30, 25, 25, .12);
+          box-shadow: var(--enpl-badge-frame, inset 0 0 0 1px var(--enpl-metal-edge), inset 0 1px 0 rgba(255, 255, 255, .5)), 0 2px 5px rgba(30, 25, 25, .12);
         }
       }
       a.enpl-metal-chip:active { filter: brightness(.94); transition: none; }
@@ -1354,26 +1354,20 @@
       [data-enpl-tier="gold"] {
         --enpl-metal-ink: #654610; --enpl-metal-start: #f0cf73, #fff3ba 35%; --enpl-metal-end: #e6bc57; --enpl-metal-edge: #c89a36; --enpl-metal-accent: #b78924;
       }
-      [data-enpl-tier="black-gold"], [data-enpl-tier="diamond"], [data-enpl-tier="ruby"] {
-        --enpl-metal-sheen: transparent;
-        --enpl-metal-hover-sheen: transparent;
-      }
       [data-enpl-tier="black-gold"] {
-        --enpl-metal-ink: #ffe9b0; --enpl-badge-finish:
-          linear-gradient(135deg, transparent 46%, #bb8b3d 46% 56%, transparent 56% 67%, #775927 67% 74%, transparent 74%) top right / 14px 12px no-repeat,
-          radial-gradient(ellipse at top right, #47351e, #211d19 75%);
-        --enpl-metal-edge: #e5b85a; --enpl-metal-accent: #a77b22;
+        --enpl-metal-ink: #ffe2a0; --enpl-metal-edge: #e5b85a; --enpl-metal-accent: #a77b22;
+        --enpl-badge-finish: linear-gradient(180deg, #5b4126, #29201a 78%);
+        --enpl-badge-frame: inset 0 1px 0 #d2a463, inset 0 0 0 1px #a47b49;
       }
       [data-enpl-tier="diamond"] {
-        --enpl-metal-ink: #edf4ff; --enpl-badge-finish:
-          linear-gradient(145deg, #829de5 0 22%, transparent 23%) top right / 16px 12px no-repeat,
-          conic-gradient(from 45deg at 45% 35%, #353d75 0 25%, #56529b 0 43%, #26254f 0 68%, #424986 0) right / 18px 100% no-repeat #201e3e; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
+        --enpl-metal-ink: #eff4ff; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
+        --enpl-badge-finish: linear-gradient(150deg, #4359a6, #333071 55%, #222044);
+        --enpl-badge-frame: inset 0 1px 0 #a6baff, inset 0 0 0 1px #7e89d1;
       }
       [data-enpl-tier="ruby"] {
-        --enpl-metal-ink: #ffe4ea; --enpl-badge-finish:
-          linear-gradient(145deg, #f08ca1 0 22%, transparent 23%) top right / 18px 12px no-repeat,
-          conic-gradient(from 40deg at 48% 42%, #76152e 0 23%, #b03453 0 42%, #67152e 0 63%, #902041 0 82%, #a32a48 0) right / 21px 100% no-repeat,
-          radial-gradient(ellipse at 65% 60%, #8f2342, #391020 80%); --enpl-metal-edge: #da8099; --enpl-metal-accent: #b3395c;
+        --enpl-metal-ink: #fff4ed; --enpl-metal-edge: #f29ab1; --enpl-metal-accent: #b3395c;
+        --enpl-badge-finish: radial-gradient(ellipse at 45% 0%, #b53261, #7f1944 72%, #59122f);
+        --enpl-badge-frame: inset 0 1px 0 #ff9eb9, inset 0 0 0 1px #db7496, 0 1px 4px #a11e5338;
       }
       .gb_actors_list.enpl-profile-actors > li > a {
         display: flex;
