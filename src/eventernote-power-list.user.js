@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.6
+// @version      0.18.7
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1329,7 +1329,7 @@
         --enpl-metal-ink: #623d82; --enpl-metal-start: #eadbf8; --enpl-metal-end: #eadbf8; --enpl-metal-edge: #bc9dd5; --enpl-metal-accent: #724f95;
       }
       [data-enpl-tier="sky-blue"] {
-        --enpl-metal-ink: #164d80; --enpl-metal-start: #b8deff; --enpl-metal-end: #b8deff; --enpl-metal-edge: #80b9e8; --enpl-metal-accent: #356fa4;
+        --enpl-metal-ink: #164d80; --enpl-metal-start: #d2e9fc; --enpl-metal-end: #d2e9fc; --enpl-metal-edge: #80b9e8; --enpl-metal-accent: #356fa4;
       }
       [data-enpl-tier="copper"] {
         --enpl-metal-ink: #572b19; --enpl-metal-start: #e9ae86, #ffe0bf 35%; --enpl-metal-end: #d38c65; --enpl-metal-edge: #b77553; --enpl-metal-accent: #92502f;
