@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.2
+// @version      0.18.5
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1000,7 +1000,7 @@
   }
 
   function getParticipationTier(count) {
-    return [[200, "ruby"], [150, "diamond"], [100, "black-gold"], [50, "gold"], [20, "silver"], [10, "copper"], [0, "bronze"]]
+    return [[200, "ruby"], [150, "diamond"], [100, "black-gold"], [50, "gold"], [20, "silver"], [10, "copper"], [5, "lavender"], [1, "sky-blue"], [0, "unseen"]]
       .find(([minimum]) => count >= minimum)[1];
   }
 
@@ -1322,11 +1322,31 @@
         font-size: 14px !important;
         line-height: 1.5;
       }
-      [data-enpl-tier="bronze"] {
-        --enpl-metal-ink: #61351e; --enpl-metal-start: #f3d5b6; --enpl-metal-end: #cd9564; --enpl-metal-edge: #b77c4f; --enpl-metal-accent: #a3683e;
+      [data-enpl-tier="unseen"] {
+        --enpl-metal-ink: #615b55; --enpl-metal-start: #fffdfa; --enpl-metal-end: #fffdfa; --enpl-metal-edge: #bdb5ad; --enpl-metal-accent: #71665d;
+      }
+      [data-enpl-tier="lavender"] {
+        --enpl-metal-ink: #623d82; --enpl-metal-start: #eadbf8; --enpl-metal-end: #eadbf8; --enpl-metal-edge: #bc9dd5; --enpl-metal-accent: #724f95;
+      }
+      [data-enpl-tier="sky-blue"] {
+        --enpl-metal-ink: #164d80; --enpl-metal-start: #b8deff; --enpl-metal-end: #b8deff; --enpl-metal-edge: #80b9e8; --enpl-metal-accent: #356fa4;
       }
       [data-enpl-tier="copper"] {
-        --enpl-metal-ink: #68351f; --enpl-metal-start: #f6d2bd; --enpl-metal-end: #d99472; --enpl-metal-edge: #b87550; --enpl-metal-accent: #a65f3e;
+        --enpl-metal-ink: #572b19; --enpl-metal-start: #e9ae86, #ffe0bf 35%; --enpl-metal-end: #d38c65; --enpl-metal-edge: #b77553; --enpl-metal-accent: #92502f;
+      }
+      @media (prefers-color-scheme: dark) {
+        [data-enpl-tier="unseen"] {
+          --enpl-metal-ink: #c9c0b7; --enpl-metal-start: #23201e; --enpl-metal-end: #23201e; --enpl-metal-edge: #72675d;
+        }
+        [data-enpl-tier="lavender"] {
+          --enpl-metal-ink: #dec0fa; --enpl-metal-start: #412d55; --enpl-metal-end: #412d55; --enpl-metal-edge: #8564a4;
+        }
+        [data-enpl-tier="sky-blue"] {
+          --enpl-metal-ink: #b1dcff; --enpl-metal-start: #173d67; --enpl-metal-end: #173d67; --enpl-metal-edge: #4c83b2;
+        }
+        [data-enpl-tier="copper"] {
+          --enpl-metal-ink: #f2ba94; --enpl-metal-start: #4e2a1e, #784733 35%; --enpl-metal-end: #392017; --enpl-metal-edge: #af7657;
+        }
       }
       [data-enpl-tier="silver"] {
         --enpl-metal-ink: #3c4859; --enpl-metal-start: #f5f7fb; --enpl-metal-end: #c1cbd9; --enpl-metal-edge: #a1adbd; --enpl-metal-accent: #7d8a9e;

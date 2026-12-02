@@ -25,7 +25,7 @@ You can then use “按关注推荐” in event search, switch participation dis
 | Feature | Behavior and scope |
 | --- | --- |
 | Recommendations across pages | In event search and monthly listings, “按关注推荐” ranks events by the sum of your participation counts for followed performers appearing in them. The first batch combines up to 10 pages; “加载更多推荐” reads up to 10 more each time. Includes deduplication, progress, retry, and restoring the original order. |
-| Followed-performer badges | Performer badges share the profile counters' seven metallic tiers. Event badges show names only, without counts or tier labels. |
+| Followed-performer badges | Performer badges share the profile counters' nine color tiers. Event badges show names only, without counts or tier labels. |
 | Event popularity | Highlights the site's attendee counts at 10 / 50 / 100 people, separately from your personal participation counts. |
 | Venue maps | The `map` link beside a venue opens a Google Maps search. |
 | Same-day search | The `all` link beside a date finds other events that day. |
@@ -37,24 +37,26 @@ You can then use “按关注推荐” in event search, switch participation dis
 
 Choose a mode beside the performer list. Your preference is saved locally:
 
-- **徽章模式 — badge mode:** uniform typography, subtle separators, and right-aligned metallic count capsules displaying only `126回`. Long names are truncated to one line; hover for the full name. A thin bar compares each count with the highest count in this list and recalculates with the selected scope; it is not a percentage of all events.
-- **紧凑徽章 — compact badges:** names and counts share one metallic gradient chip. Chips flow horizontally and wrap as whole units, with uniform small text and ellipsis for long names (hover for the full name). Count scope and sorting work as in badge mode.
+- **徽章模式 — badge mode:** uniform typography, subtle separators, and right-aligned count badges displaying only `126回`. Long names are truncated to one line; hover for the full name. A thin bar compares each count with the highest count in this list and recalculates with the selected scope; it is not a percentage of all events.
+- **紧凑徽章 — compact badges:** names and counts share one tier-colored chip. Chips flow horizontally and wrap as whole units, with uniform small text and ellipsis for long names (hover for the full name). Count scope and sorting work as in badge mode.
 - **原版模式— original mode:** preserves the site's size hierarchy and colors, with counts formatted as `[126回]`. Long names and counts shrink to fit on one line.
 
 Performer ranking pages also show `[n回]` beside names.
 
 On your own profile, **Count scope** switches between all site registrations (including future plans) and through today. The latter reads the complete history, excludes future events using the Japan date, deduplicates events, and updates counts, metal tiers and descending order in either display mode. Today is included regardless of event end times. Switching back restores the original values and order; a failed load keeps the previous statistics. History is shared with My Live Journal and cached only for the current page.
 
-The profile sidebar aligns profile details, statistics, headings, filters and lists to shared side margins. Metallic chips brighten subtly on hover with a soft edge highlight, darken immediately when pressed, and respect reduced-motion preferences.
+The profile sidebar aligns profile details, statistics, headings, filters and lists to shared side margins. Badges brighten subtly on hover with a soft edge highlight, darken immediately when pressed, and respect reduced-motion preferences.
 
-### Seven metallic tiers
+### Nine badge color tiers
 
 Event performer badges and profile count capsules share these thresholds. Tier names below describe the palette; they are not displayed on the badges.
 
 | Site participation count | Tier |
 | ---: | --- |
-| 0–9 | Bronze |
-| 10–19 | Copper |
+| 0 | Neutral outline |
+| 1–4 | Sky blue |
+| 5–9 | Lavender |
+| 10–19 | Warm copper |
 | 20–49 | Silver |
 | 50–99 | Gold |
 | 100–149 | Black gold |
@@ -79,7 +81,7 @@ Your profile → **参加予定的行程** → **加载完整予定** (load comp
 
 - **Preview → complete plans**: reuse the full-record loader, deduplicate events, and keep your own registrations dated today or later in Japan. Progress is shown; failures preserve existing results for retry.
 - **Month → day**: start at the nearest month with plans. Days start expanded; click a date to collapse it, or filter a specific date.
-- **Seven dates at a time**: show more dates in batches without stretching the whole page at once.
+- **Nine dates at a time**: show more dates in batches without stretching the whole page at once.
 - **Daily itinerary**: start-time order, venues, doors-open/end times, gaps, and overlap cues.
 
 ※ Only your own registrations are included. Full records share the calendar and count filters' in-page cache, with a 100-page limit. Gaps exclude travel; unknown or overnight times need checking.
