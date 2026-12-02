@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.5
+// @version      0.18.6
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1349,19 +1349,19 @@
         }
       }
       [data-enpl-tier="silver"] {
-        --enpl-metal-ink: #3c4859; --enpl-metal-start: #f5f7fb; --enpl-metal-end: #c1cbd9; --enpl-metal-edge: #a1adbd; --enpl-metal-accent: #7d8a9e;
+        --enpl-metal-ink: #3c4859; --enpl-metal-start: #d6e0ec, #ffffff 35%; --enpl-metal-end: #c1cbd9; --enpl-metal-edge: #a1adbd; --enpl-metal-accent: #7d8a9e;
       }
       [data-enpl-tier="gold"] {
-        --enpl-metal-ink: #654610; --enpl-metal-start: #fff0b6; --enpl-metal-end: #e6bc57; --enpl-metal-edge: #c89a36; --enpl-metal-accent: #b78924;
+        --enpl-metal-ink: #654610; --enpl-metal-start: #f0cf73, #fff3ba 35%; --enpl-metal-end: #e6bc57; --enpl-metal-edge: #c89a36; --enpl-metal-accent: #b78924;
       }
       [data-enpl-tier="black-gold"] {
-        --enpl-metal-ink: #ffe9b0; --enpl-metal-start: #594422; --enpl-metal-end: #221c14; --enpl-metal-edge: #e5b85a; --enpl-metal-accent: #a77b22;
+        --enpl-metal-ink: #ffe9b0; --enpl-metal-start: #463418, #705329 35%; --enpl-metal-end: #221c14; --enpl-metal-edge: #e5b85a; --enpl-metal-accent: #a77b22;
       }
       [data-enpl-tier="diamond"] {
-        --enpl-metal-ink: #edf4ff; --enpl-metal-start: #3d438c; --enpl-metal-end: #211b4d; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
+        --enpl-metal-ink: #edf4ff; --enpl-metal-start: #343975, #515baa 35%; --enpl-metal-end: #211b4d; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
       }
       [data-enpl-tier="ruby"] {
-        --enpl-metal-ink: #ffe4ea; --enpl-metal-start: #a93553; --enpl-metal-end: #62162e; --enpl-metal-edge: #da8099; --enpl-metal-accent: #b3395c;
+        --enpl-metal-ink: #ffe4ea; --enpl-metal-start: #862842, #ae3d5d 35%; --enpl-metal-end: #62162e; --enpl-metal-edge: #da8099; --enpl-metal-accent: #b3395c;
       }
       .gb_actors_list.enpl-profile-actors > li > a {
         display: flex;
