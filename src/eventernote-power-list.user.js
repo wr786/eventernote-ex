@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.13
+// @version      0.18.14
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -948,6 +948,7 @@
     document.querySelectorAll(".enpl-profile-actor-source").forEach((list) => {
       list.classList.toggle("enpl-profile-actors", mode === "badges");
       list.classList.toggle("enpl-profile-compact", compact);
+      list.classList.toggle("enpl-profile-original", original);
       const counts = Array.from(list.querySelectorAll("li"), (item) => ({
         item, count: item.dataset.enplHistoricalCount !== undefined
           ? Number(item.dataset.enplHistoricalCount) : getParticipationCount(item.className)
@@ -1099,7 +1100,7 @@
 
   function injectStyles() {
     GM_addStyle(`
-      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap");
       .enpl-compact-enabled .gb_event_list > li.clearfix {
         min-height: 0;
         padding-top: 8px;
@@ -1412,6 +1413,13 @@
         flex: none; margin: 0; padding: 0 0 0 7px;
         border-left: 1px solid var(--enpl-metal-edge); font-size: inherit;
       }
+      /* Keep Eventernote's tier colors visible under themed link colors. */
+      .enpl-profile-original > li.s1 > a { color: #FFA64D; }
+      .enpl-profile-original > li.s2 > a { color: #FF9326; }
+      .enpl-profile-original > li.s3 > a { color: #FF4D4D; }
+      .enpl-profile-original > li.s4 > a { color: #FF0000; }
+      .enpl-profile-original > li.s5 > a { color: #D90000; }
+      .enpl-profile-original > li.s6 > a { color: gold; }
       @media (prefers-contrast: more) {
         .gb_actors_list.enpl-profile-actors { border-color: #76767b; background: #fff; box-shadow: none; }
         .gb_actors_list.enpl-profile-actors > li + li > a { border-color: #76767b; }
@@ -1524,7 +1532,7 @@
 
       body.enpl-ticket-page {
         --enpl-font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "PingFang SC", sans-serif;
-        --enpl-font-heading: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif;
+        --enpl-font-heading: var(--enpl-font-body);
         background: #faf8f3;
       }
       .enpl-ticket-page .navbar-inner { background: #302e2b; border-radius: 0; box-shadow: none; border-bottom: 2px solid #a94736; }
@@ -1647,7 +1655,7 @@
       .enpl-ticket-page :is(h1, h2, h3, h4, h5, h6, .gb_subtitle, .gb_event_list .event h4 a, .enpl-schedule-title, .enpl-personal-summary),
       .enpl-ticket-page :is(h1, h2, h3, h4, h5, h6, .gb_subtitle) :is(a, span) {
         font-family: var(--enpl-font-heading);
-        font-weight: 400; font-synthesis: none;
+        font-weight: 500; font-synthesis: none;
       }
 
 
