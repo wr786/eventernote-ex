@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.10
+// @version      0.18.11
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1354,20 +1354,25 @@
       [data-enpl-tier="gold"] {
         --enpl-metal-ink: #654610; --enpl-metal-start: #f0cf73, #fff3ba 35%; --enpl-metal-end: #e6bc57; --enpl-metal-edge: #c89a36; --enpl-metal-accent: #b78924;
       }
+      [data-enpl-tier="copper"],
+      [data-enpl-tier="silver"],
+      [data-enpl-tier="gold"] {
+        --enpl-badge-finish: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 55%, rgba(0, 0, 0, .04)), linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, .34) 32%, rgba(255, 255, 255, .08) 41%, transparent 54%), linear-gradient(120deg, var(--enpl-metal-start), var(--enpl-metal-end));
+      }
       [data-enpl-tier="black-gold"] {
-        --enpl-metal-ink: #ffe2a0; --enpl-metal-edge: #e5b85a; --enpl-metal-accent: #a77b22;
-        --enpl-badge-finish: linear-gradient(180deg, #5b4126, #29201a 78%);
-        --enpl-badge-frame: inset 0 1px 0 #d2a463, inset 0 0 0 1px #a47b49;
+        --enpl-metal-ink: #fff0c3; --enpl-metal-edge: #e9c66f; --enpl-metal-accent: #b98428;
+        --enpl-badge-finish: linear-gradient(180deg, rgba(255, 232, 174, .2), transparent 34%), linear-gradient(125deg, #4d3820, #28201a 54%, #181413);
+        --enpl-badge-frame: inset 0 1px 0 rgba(255, 238, 187, .88), inset 0 0 0 1px #d7b15d, inset 0 -1px 0 rgba(110, 66, 17, .75), 0 0 0 1px rgba(255, 218, 132, .65), 0 2px 10px rgba(143, 94, 21, .36);
       }
       [data-enpl-tier="diamond"] {
-        --enpl-metal-ink: #eff4ff; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
-        --enpl-badge-finish: linear-gradient(150deg, #4359a6, #333071 55%, #222044);
-        --enpl-badge-frame: inset 0 1px 0 #a6baff, inset 0 0 0 1px #7e89d1;
+        --enpl-metal-ink: #f5f7ff; --enpl-metal-edge: #b8c9ff; --enpl-metal-accent: #6465ad;
+        --enpl-badge-finish: radial-gradient(ellipse at 28% -10%, rgba(189, 211, 255, .72), transparent 45%), linear-gradient(132deg, rgba(169, 193, 255, .32), transparent 30%, rgba(8, 10, 44, .18) 56%, transparent 73%), linear-gradient(150deg, #4d64be, #33377e 56%, #181a4a);
+        --enpl-badge-frame: inset 0 1px 0 rgba(232, 239, 255, .82), inset 0 0 0 1px #b3c0ff, 0 0 0 1px rgba(105, 121, 220, .92), 0 0 10px rgba(88, 106, 222, .4), 0 2px 5px rgba(37, 44, 101, .32);
       }
       [data-enpl-tier="ruby"] {
-        --enpl-metal-ink: #fff4ed; --enpl-metal-edge: #f29ab1; --enpl-metal-accent: #b3395c;
-        --enpl-badge-finish: radial-gradient(ellipse at 45% 0%, #b53261, #7f1944 72%, #59122f);
-        --enpl-badge-frame: inset 0 1px 0 #ff9eb9, inset 0 0 0 1px #db7496, 0 1px 4px #a11e5338;
+        --enpl-metal-ink: #fff6f8; --enpl-metal-edge: #ff9eb9; --enpl-metal-accent: #b3395c;
+        --enpl-badge-finish: radial-gradient(ellipse at 50% -18%, rgba(255, 183, 202, .72), transparent 48%), linear-gradient(135deg, rgba(255, 131, 167, .25), transparent 32%, rgba(52, 6, 35, .34) 62%), linear-gradient(150deg, #b72b61, #781942 56%, #400c2d);
+        --enpl-badge-frame: inset 0 1px 0 rgba(255, 222, 230, .85), inset 0 0 0 1px #ffa6bd, 0 0 0 1px #9a2d59, 0 0 13px rgba(213, 46, 109, .52), 0 3px 8px rgba(87, 12, 44, .42);
       }
       .gb_actors_list.enpl-profile-actors > li > a {
         display: flex;
