@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.11
+// @version      0.18.12
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1723,6 +1723,7 @@
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a { color: #555555; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a:hover { color: #006aff; background: #eef5ff; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > .active > a { color: #006aff; background: #eef5ff; border-color: #006aff; }
+      .enpl-ticket-page.enpl-transit-page .navbar .notice { background-color: #60778f !important; }
       .enpl-ticket-page.enpl-transit-page .navbar .logo img { filter: brightness(.28) grayscale(1); }
       .enpl-ticket-page.enpl-transit-page a.btn { color: #333333; }
       .enpl-ticket-page.enpl-transit-page a:is(.btn-primary, .btn-info, .btn-success, .btn-danger, .btn-inverse) { color: #fff; }
