@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.12
+// @version      0.18.13
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -937,13 +937,6 @@
       list.insertAdjacentElement("beforebegin", controls);
       const sidebar = list.closest(".span4.page");
       if (sidebar?.querySelector(".gb_users_side_profile")) sidebar.classList.add("enpl-profile-sidebar");
-      let previousWidth;
-      new ResizeObserver(() => {
-        const width = list.clientWidth;
-        if (width === previousWidth) return;
-        previousWidth = width;
-        fitOriginalProfileActors(list);
-      }).observe(list);
     });
     applyProfileActorDisplayMode();
   }
@@ -955,7 +948,6 @@
     document.querySelectorAll(".enpl-profile-actor-source").forEach((list) => {
       list.classList.toggle("enpl-profile-actors", mode === "badges");
       list.classList.toggle("enpl-profile-compact", compact);
-      list.classList.toggle("enpl-profile-original", original);
       const counts = Array.from(list.querySelectorAll("li"), (item) => ({
         item, count: item.dataset.enplHistoricalCount !== undefined
           ? Number(item.dataset.enplHistoricalCount) : getParticipationCount(item.className)
@@ -973,7 +965,6 @@
           badge.setAttribute("aria-label", badge.title);
         }
       });
-      fitOriginalProfileActors(list);
       const controls = list.previousElementSibling;
       let note = controls?.querySelector(".enpl-profile-scale-note");
       if (controls && !note) {
@@ -985,17 +976,6 @@
       if (note) note.hidden = mode !== "badges";
       const picker = controls?.querySelector("select");
       if (picker) picker.value = mode;
-    });
-  }
-
-  function fitOriginalProfileActors(list) {
-    list.querySelectorAll("li > a").forEach((actor) => {
-      actor.style.removeProperty("font-size");
-      if (!list.classList.contains("enpl-profile-original") || !actor.clientWidth) return;
-      const size = parseFloat(getComputedStyle(actor).fontSize);
-      if (actor.scrollWidth > actor.clientWidth) {
-        actor.style.setProperty("font-size", `${Math.floor(size * (actor.clientWidth - 2) / actor.scrollWidth * 10) / 10}px`, "important");
-      }
     });
   }
 
@@ -1298,8 +1278,7 @@
       .enpl-profile-sidebar > .gb_score_table { margin: 10px 14px; }
       .enpl-profile-sidebar > .gb_subtitle { margin: 16px 14px 8px; text-indent: 0; }
       .enpl-profile-sidebar > p.t { margin: 0 14px 10px; padding: 5px 0; }
-      .enpl-profile-sidebar .gb_actors_list.enpl-profile-actors,
-      .enpl-profile-sidebar .gb_actors_list.enpl-profile-original { width: auto; margin-left: 14px; margin-right: 14px; }
+      .enpl-profile-sidebar .gb_actors_list.enpl-profile-actors { width: auto; margin-left: 14px; margin-right: 14px; }
       @media (prefers-reduced-motion: reduce) { a.enpl-metal-chip { transition: none; } }
       .enpl-profile-mode { display: grid; gap: 8px; box-sizing: border-box; padding: 4px 14px; margin: 10px 0; color: #6e6e73; font-size: 12px; font-family: inherit; }
       .enpl-profile-field { display: grid; grid-template-columns: 4em minmax(0, 1fr); align-items: center; gap: 8px; margin: 0; font: inherit; white-space: nowrap; }
@@ -1399,8 +1378,8 @@
       .enpl-profile-scale-note { color: #77777f; font-size: 11px; line-height: 1.5; }
       .enpl-profile-scale-note[hidden] { display: none; }
       .gb_actors_list.enpl-profile-actors > li + li > a { border-top: 1px solid rgba(60, 60, 67, .09); }
-      .enpl-profile-name { min-width: 0; white-space: nowrap; }
-      .enpl-profile-actors .enpl-profile-name { overflow: hidden; text-overflow: ellipsis; }
+      .enpl-profile-actors .enpl-profile-name,
+      .enpl-profile-compact .enpl-profile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .enpl-profile-actors .enpl-profile-name::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 1px; background: var(--enpl-metal-accent); transform: rotate(45deg); vertical-align: 2px; }
       .enpl-profile-actors .enpl-participation-count {
         flex: none;
@@ -1429,14 +1408,10 @@
         color: var(--enpl-metal-ink) !important;
         font-size: 13px !important; font-weight: 500; line-height: 1.6; text-decoration: none;
       }
-      .enpl-profile-compact .enpl-profile-name { overflow: hidden; text-overflow: ellipsis; }
       .enpl-profile-compact .enpl-participation-count {
         flex: none; margin: 0; padding: 0 0 0 7px;
         border-left: 1px solid var(--enpl-metal-edge); font-size: inherit;
       }
-      .enpl-profile-original > li > a { display: flex; align-items: baseline; gap: .25em; white-space: nowrap; max-width: 100%; padding: 2px 0; }
-      .enpl-profile-original .enpl-profile-name, .enpl-profile-original .enpl-participation-count { flex: none; font-size: inherit; line-height: inherit; }
-      .enpl-profile-original .enpl-participation-count { margin: 0; }
       @media (prefers-contrast: more) {
         .gb_actors_list.enpl-profile-actors { border-color: #76767b; background: #fff; box-shadow: none; }
         .gb_actors_list.enpl-profile-actors > li + li > a { border-color: #76767b; }
