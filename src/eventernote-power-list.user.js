@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.14
+// @version      0.18.15
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1698,7 +1698,12 @@
 
 
       /* Shared transit-guide surfaces; participation tiers keep their own colors. */
-      body.enpl-ticket-page.enpl-transit-page { --enpl-font-heading: var(--enpl-font-body); background: #f3f4f6; color: #333333; }
+      body.enpl-ticket-page.enpl-transit-page {
+        --enpl-font-heading: var(--enpl-font-body);
+        --enpl-notice-fill: #356a73;
+        --enpl-notice-border: #b7d2d8;
+        background: #f3f4f6; color: #333333;
+      }
       .enpl-ticket-page.enpl-transit-page a { color: #006aff; }
       .enpl-ticket-page.enpl-transit-page a:hover { color: #0052cc; }
       .enpl-ticket-page.enpl-transit-page .enpl-followed-actor > a { color: var(--enpl-metal-ink); }
@@ -1706,7 +1711,10 @@
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a { color: #555555; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a:hover { color: #006aff; background: #eef5ff; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > .active > a { color: #006aff; background: #eef5ff; border-color: #006aff; }
-      .enpl-ticket-page.enpl-transit-page .navbar .notice { background-color: #60778f !important; }
+      .enpl-ticket-page.enpl-transit-page .navbar .notice { background-color: var(--enpl-notice-fill) !important; }
+      .enpl-ticket-page.enpl-transit-page .arrow_box { background: var(--enpl-notice-fill); border-color: var(--enpl-notice-border); }
+      .enpl-ticket-page.enpl-transit-page .arrow_box:after { border-right-color: var(--enpl-notice-fill); }
+      .enpl-ticket-page.enpl-transit-page .arrow_box:before { border-right-color: var(--enpl-notice-border); }
       .enpl-ticket-page.enpl-transit-page .navbar .logo img { filter: brightness(.28) grayscale(1); }
       .enpl-ticket-page.enpl-transit-page a.btn { color: #333333; }
       .enpl-ticket-page.enpl-transit-page a:is(.btn-primary, .btn-info, .btn-success, .btn-danger, .btn-inverse) { color: #fff; }
