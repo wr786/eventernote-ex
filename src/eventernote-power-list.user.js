@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.15
+// @version      0.18.16
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -66,11 +66,12 @@
   }
 
   function applyThemePicker() {
-    if (!["original", "ticket", "transit", "pop"].includes(settings.theme)) settings.theme = "transit";
+    if (!["original", "ticket", "transit", "pop", "analyzer"].includes(settings.theme)) settings.theme = "transit";
     document.body.classList.toggle("enpl-ticket-page", settings.theme !== "original");
     document.body.classList.toggle("enpl-compact-enabled", settings.compactEnabled && settings.theme !== "original");
     document.body.classList.toggle("enpl-transit-page", settings.theme === "transit");
     document.body.classList.toggle("enpl-pop-page", settings.theme === "pop");
+    document.body.classList.toggle("enpl-analyzer-page", settings.theme === "analyzer");
     if (document.querySelector(".enpl-theme-picker")) return;
     const navbar = document.querySelector(".navbar .nav-collapse");
     if (!navbar) return;
@@ -82,7 +83,7 @@
     label.append("页面风格");
     const picker = document.createElement("select");
     picker.setAttribute("aria-label", "Eventernote EX 外观");
-    [["original", "原版（网站默认）"], ["ticket", "票务手册"], ["transit", "交通导视"], ["pop", "偶像 Pop"]].forEach(([value, name]) => {
+    [["original", "原版（网站默认）"], ["ticket", "票务手册"], ["transit", "交通导视"], ["pop", "偶像 Pop"], ["analyzer", "行程清单"]].forEach(([value, name]) => {
       const option = document.createElement("option");
       option.value = value;
       option.textContent = name;
@@ -1892,6 +1893,96 @@
       .enpl-ticket-page.enpl-pop-page :focus-visible { outline-color: #c7376b; }
       @media (hover: hover) { .enpl-ticket-page.enpl-pop-page .enpl-schedule-row:hover { background: #f9f7ff; } }
       @media (prefers-contrast: more) { .enpl-ticket-page.enpl-pop-page :is(.gb_subtitle, .enpl-personal, .enpl-profile-actors, .enpl-schedule-day) { border: 1px solid #66738b; } }
+
+
+      /* Analyzer-inspired lists: quiet surfaces, clear dates, and restrained blue accents. */
+      body.enpl-ticket-page.enpl-analyzer-page {
+        --enpl-analyzer-accent: #5b8def;
+        --enpl-analyzer-strong: #3b6fdf;
+        --enpl-analyzer-muted: #888;
+        --enpl-analyzer-border: #e5e5e5;
+        --enpl-font-heading: var(--enpl-font-body);
+        color: #111;
+        background: #f5f5f7;
+      }
+      .enpl-ticket-page.enpl-analyzer-page a { color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .navbar-inner { background: #2c3e50; border-bottom: 0; box-shadow: none; }
+      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > li > a { color: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > li > a:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > .active > a { color: #fff; background: rgba(91, 141, 239, .18); border-bottom: 2px solid var(--enpl-analyzer-accent); }
+      .enpl-ticket-page.enpl-analyzer-page .navbar .enpl-theme-picker { color: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page :is(.span8.page, .span4.page) { border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; background: #fff; box-shadow: none; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_subtitle { margin: 0; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--enpl-analyzer-border); color: #111; background: #fff; text-indent: 0; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li { border-bottom-color: var(--enpl-analyzer-border); }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event h4 a { color: #111; font-size: 15px; font-weight: 600; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event h4 a:hover { color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event .place,
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .actor > ul > li:not(.enpl-followed-actor) > a { color: #666; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-followed-actor > a { color: var(--enpl-metal-ink); }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li > .date { padding: 0; background: transparent; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li > .date > p:first-child { font-weight: 600; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_users_side_profile,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-profile-actors { border-color: var(--enpl-analyzer-border); border-radius: 12px; background: #fff; box-shadow: none; }
+      .enpl-ticket-page.enpl-analyzer-page .gb_score_table { border-color: var(--enpl-analyzer-border); border-radius: 12px; background: #f5f5f7; box-shadow: none; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal { border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; color: #111; background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-summary,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal :is(h2, h3) { color: #2c3e50; }
+      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-note, .enpl-schedule-note, .enpl-profile-scale-note, .enpl-recap-months > div) { color: var(--enpl-analyzer-muted); }
+      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-button, .enpl-interest-sort-button, .enpl-schedule-date-select),
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal :is(input[type="month"], select) { border-color: var(--enpl-analyzer-border); border-radius: 8px; color: #344352; background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-button, .enpl-interest-sort-button):hover:not(:disabled) { border-color: #b6c9ef; color: var(--enpl-analyzer-strong); background: #f2f6ff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-tabs [aria-pressed="true"],
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-controls .enpl-interest-sort-button[aria-pressed="true"] { border-color: var(--enpl-analyzer-strong); color: #fff; background: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-stats > div { border-color: var(--enpl-analyzer-border); border-radius: 8px; background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-stats strong { color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-recap-bar { background: var(--enpl-analyzer-accent); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-day { border-radius: 8px; color: #555; background: #f5f5f7; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-busy { color: var(--enpl-analyzer-strong); background: #eaf1ff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-today { border-color: var(--enpl-analyzer-accent); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-day[aria-pressed="true"] { outline-color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-event, .enpl-recap-ranking > a) { border-color: var(--enpl-analyzer-border); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-milestone-card { border-color: var(--enpl-analyzer-border); border-radius: 8px; background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule { color: #111; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day { margin-bottom: 12px; border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; background: #fff; overflow: hidden; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day-header { padding: 12px; border-bottom: 1px solid var(--enpl-analyzer-border); background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day > summary::after { color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day > summary:focus-visible,
+      .enpl-ticket-page.enpl-analyzer-page :focus-visible { outline-color: var(--enpl-analyzer-accent); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-date { gap: 10px; font-size: 14px; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-calendar { display: flex; align-items: baseline; gap: 5px; min-width: 0; padding: 0; border: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-calendar small,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-date-caption > small { color: var(--enpl-analyzer-muted); font-size: 11px; letter-spacing: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-calendar strong { color: #111; font-size: 20px; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-date-caption { display: flex; align-items: baseline; gap: 8px; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-date-caption > span { color: #555; font-size: 13px; letter-spacing: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day-count { padding: 3px 8px; border: 0; border-radius: 999px; color: var(--enpl-analyzer-strong); background: #eef3ff; font-size: 11px; letter-spacing: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-row { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px; border-top: 1px solid var(--enpl-analyzer-border); background: #fff; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day-body > .enpl-schedule-row:first-child { border-top: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-clock { gap: 4px; padding: 0 10px 0 0; border-right: 1px solid var(--enpl-analyzer-border); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-time { color: var(--enpl-analyzer-strong); font-size: 17px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-time-label,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-meta,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-venue { color: var(--enpl-analyzer-muted); font-size: 12px; letter-spacing: 0; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-title { color: #111; font-size: 14px; font-weight: 600; line-height: 1.5; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-title:hover,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-venue:hover { color: var(--enpl-analyzer-strong); }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-meta { margin-top: 4px; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-poster { border-color: var(--enpl-analyzer-border); border-radius: 8px; background: #f5f5f7; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap { display: block; margin: 0; padding: 6px 12px 6px 80px; color: var(--enpl-analyzer-muted); background: #f5f5f7; text-align: left; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap::before,
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap::after { display: none; }
+      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-overlap { border-left: 3px solid #d5a14d; color: #795b2d; background: #fff8ea; }
+      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-date-search-link, .enpl-venue-link) { border-color: #d7e3fa; border-radius: 6px; color: var(--enpl-analyzer-strong); background: #f2f6ff; }
+      @media (hover: hover) { .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-row:hover { background: #f8faff; } }
+      @media (max-width: 600px) {
+        .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-row { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding: 12px; }
+        .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-poster { display: none; }
+        .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap { padding-left: 78px; }
+      }
+      @media (prefers-contrast: more) {
+        .enpl-ticket-page.enpl-analyzer-page :is(.gb_subtitle, .enpl-personal, .enpl-profile-actors, .enpl-schedule-day) { border-color: #555; }
+        .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-note, .enpl-schedule-note, .enpl-schedule-meta, .enpl-schedule-gap) { color: #555; }
+      }
 
     `);
   }

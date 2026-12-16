@@ -8,7 +8,7 @@ Make event discovery, personal plans, and attendance recaps easier on [Eventerno
 
 Ad hiding: known site ad containers, including Google and Rakuten placements, are hidden with their reserved space. Matching containers inserted later are also hidden. This hides page elements; it does not block network requests.
 
-Appearance: use “外观 → 页面风格” to choose the original site appearance, Ticket, Transit, or Idol Pop. Original mode preserves the site’s appearance and list spacing while keeping EX features. Your preference is saved locally.
+Appearance: use “外观 → 页面风格” to choose the original site appearance, Ticket, Transit, Idol Pop, or Itinerary. Itinerary takes cues from [Eventernote Analyzer](https://en-analyzer.2ak1.com/): a light-gray canvas, white lists, and restrained blue accents that make each day's plans, start times, and gaps easy to scan. Your preference is saved locally.
 
 ## Quick start
 
@@ -81,7 +81,7 @@ Your profile → **参加予定的行程** → **加载完整予定** (load comp
 
 - **Preview → complete plans**: reuse the full-record loader, deduplicate events, and keep your own registrations dated today or later in Japan. Progress is shown; failures preserve existing results for retry.
 - **Month → day**: start at the nearest month with plans. Days start expanded; click a date to collapse it, or filter a specific date.
-- **Nine dates at a time**: show more dates in batches without stretching the whole page at once.
+- **Seven dates at a time**: show more dates in batches without stretching the whole page at once.
 - **Daily itinerary**: start-time order, venues, doors-open/end times, gaps, and overlap cues.
 
 ※ Only your own registrations are included. Full records share the calendar and count filters' in-page cache, with a 100-page limit. Gaps exclude travel; unknown or overnight times need checking.
