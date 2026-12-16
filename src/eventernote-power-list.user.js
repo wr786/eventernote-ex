@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.18
+// @version      0.18.19
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1101,7 +1101,7 @@
 
   function injectStyles() {
     GM_addStyle(`
-      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap");
       .enpl-compact-enabled .gb_event_list > li.clearfix {
         min-height: 0;
         padding-top: 8px;
@@ -1700,6 +1700,7 @@
 
       /* Shared transit-guide surfaces; participation tiers keep their own colors. */
       body.enpl-ticket-page.enpl-transit-page {
+        --enpl-font-body: "LINE Seed JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "PingFang SC", sans-serif;
         --enpl-font-heading: var(--enpl-font-body);
         --enpl-notice-fill: #356a73;
         --enpl-notice-border: #b7d2d8;
