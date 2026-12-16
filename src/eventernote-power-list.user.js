@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.21
+// @version      0.18.22
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1101,7 +1101,7 @@
 
   function injectStyles() {
     GM_addStyle(`
-      @import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500&family=LINE+Seed+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap");
       .enpl-compact-enabled .gb_event_list > li.clearfix {
         min-height: 0;
         padding-top: 8px;
@@ -1829,17 +1829,6 @@
       .navbar .enpl-theme-picker [role="status"]:empty { display: none; }
       @media (max-width: 1199px) { .navbar .enpl-theme-picker { position: relative; top: auto; right: auto; float: right; margin: 5px 20px; } }
 
-
-      /* Rounded type is reserved for event titles and performer names. */
-      .enpl-ticket-page.enpl-transit-page { --enpl-font-name: "Zen Maru Gothic", var(--enpl-font-body); }
-      .enpl-ticket-page.enpl-transit-page .gb_event_list .event h4 a,
-      .enpl-ticket-page.enpl-transit-page .enpl-schedule .enpl-schedule-row .enpl-schedule-title,
-      .enpl-ticket-page.enpl-transit-page .enpl-personal-event > a,
-      .enpl-ticket-page.enpl-transit-page .actor > ul > li > a[href*="/actors/"],
-      .enpl-ticket-page.enpl-transit-page .actors > li > a[href*="/actors/"],
-      .enpl-ticket-page.enpl-transit-page .enpl-profile-name {
-        font-family: var(--enpl-font-name); font-weight: 500;
-      }
 
       /* Poster-inspired pop: mist blue, cherry pink, and small sunny accents. */
       body.enpl-ticket-page.enpl-pop-page { --enpl-font-heading: var(--enpl-font-body); color: #26334b; background: #bacded; }
