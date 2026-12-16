@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.19
+// @version      0.18.20
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -1702,8 +1702,8 @@
       body.enpl-ticket-page.enpl-transit-page {
         --enpl-font-body: "LINE Seed JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "PingFang SC", sans-serif;
         --enpl-font-heading: var(--enpl-font-body);
-        --enpl-notice-fill: #356a73;
-        --enpl-notice-border: #b7d2d8;
+        --enpl-notice-fill: #eaf2ff;
+        --enpl-notice-border: #c6d8f2;
         background: #f3f4f6; color: #333333;
       }
       .enpl-ticket-page.enpl-transit-page a { color: #006aff; }
@@ -1713,7 +1713,10 @@
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a { color: #555555; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > li > a:hover { color: #006aff; background: #eef5ff; }
       .enpl-ticket-page.enpl-transit-page .navbar .nav > .active > a { color: #006aff; background: #eef5ff; border-color: #006aff; }
-      .enpl-ticket-page.enpl-transit-page .navbar .notice { background-color: var(--enpl-notice-fill) !important; }
+      .enpl-ticket-page.enpl-transit-page .navbar .notice { color: #245b9e; background: var(--enpl-notice-fill) !important; border-color: var(--enpl-notice-border); text-shadow: none; box-shadow: none; }
+      .enpl-ticket-page.enpl-transit-page .navbar .notice a { color: #245b9e; text-shadow: none; }
+      .enpl-ticket-page.enpl-transit-page .navbar .notice a:hover,
+      .enpl-ticket-page.enpl-transit-page .navbar .notice a:focus-visible { color: #17477f; background: #dceaff; }
       .enpl-ticket-page.enpl-transit-page .arrow_box { background: var(--enpl-notice-fill); border-color: var(--enpl-notice-border); }
       .enpl-ticket-page.enpl-transit-page .arrow_box:after { border-right-color: var(--enpl-notice-fill); }
       .enpl-ticket-page.enpl-transit-page .arrow_box:before { border-right-color: var(--enpl-notice-border); }
