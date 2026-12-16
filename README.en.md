@@ -8,7 +8,7 @@ Make event discovery, personal plans, and attendance recaps easier on [Eventerno
 
 Ad hiding: known site ad containers, including Google and Rakuten placements, are hidden with their reserved space. Matching containers inserted later are also hidden. This hides page elements; it does not block network requests.
 
-Appearance: use “外观 → 页面风格” to choose the original site appearance, Ticket, Transit, Idol Pop, or Itinerary. Itinerary takes cues from [Eventernote Analyzer](https://en-analyzer.2ak1.com/): a light-gray canvas, white lists, and restrained blue accents that make each day's plans, start times, and gaps easy to scan. Your preference is saved locally.
+Appearance: choose Original, Ticket, Transit, Idol Pop, or Itinerary from “外观 → 页面风格”. Itinerary applies [Eventernote Analyzer](https://en-analyzer.2ak1.com/)-inspired styling only to the planned-event itinerary; ordinary event lists keep the Ticket appearance. Preferences are saved locally.
 
 ## Quick start
 

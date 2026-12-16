@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Eventernote EX
 // @namespace    https://github.com/wr786/eventernote-power-list
-// @version      0.18.17
+// @version      0.18.18
 // @description  Eventernote UI enhancements: personal calendars, annual recaps, milestone countdowns, planned-event itineraries, weighted followed-actor recommendations, milestone gradients, popularity cues, venue maps, and profile participation counts.
 // @author       wr786
 // @match        https://www.eventernote.com/*
@@ -54,7 +54,6 @@
 
     const eventItems = getEventItems();
     eventItems.forEach((item) => {
-      item.classList.add("enpl-event-row");
       applyPopularity(item);
       applyVenueLinks(item);
       applyDateSearchLinks(item);
@@ -1103,21 +1102,21 @@
   function injectStyles() {
     GM_addStyle(`
       @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap");
-      .enpl-compact-enabled .enpl-event-row {
+      .enpl-compact-enabled .gb_event_list > li.clearfix {
         min-height: 0;
         padding-top: 8px;
         padding-bottom: 8px;
       }
 
-      .enpl-compact-enabled .enpl-event-row .date img {
+      .enpl-compact-enabled .gb_event_list > li.clearfix .date img {
         display: none;
       }
 
-      .enpl-compact-enabled .enpl-event-row .date {
+      .enpl-compact-enabled .gb_event_list > li.clearfix .date {
         width: 105px;
       }
 
-      .enpl-compact-enabled .enpl-event-row .event {
+      .enpl-compact-enabled .gb_event_list > li.clearfix .event {
         margin-left: 112px;
       }
 
@@ -1614,29 +1613,26 @@
       .enpl-ticket-page .enpl-personal-note { font-size: 14px; color: #655c50; }
       .enpl-ticket-page :is(.enpl-personal-button, .enpl-interest-sort-button, .enpl-schedule-date-select) { font-size: 14px; }
       .enpl-ticket-page .enpl-personal { border-radius: 0; border-color: #cdbda3; border-left: 3px solid #a94736; background: #f9f4e9; }
-      .enpl-ticket-page .enpl-event-row {
+      .enpl-ticket-page .gb_event_list > ul > li:has(> .date):has(> .event) {
         display: grid; grid-template-columns: 168px minmax(0, 1fr) 64px;
         gap: 16px; align-items: start; padding: 14px !important;
       }
-      .enpl-ticket-page .enpl-event-row > :is(.date, .event, .note_count) { float: none; width: auto; min-width: 0; margin-left: 0; }
-      .enpl-ticket-page .enpl-event-row > .date { grid-column: 1; }
-      .enpl-ticket-page .enpl-event-row > .event { grid-column: 2; }
-      .enpl-ticket-page .enpl-event-row > .note_count { grid-column: 3; align-self: start; justify-self: end; text-align: right; }
-      .enpl-ticket-page .enpl-event-row > .date > p:first-child {
+      .enpl-ticket-page .gb_event_list > ul > li > :is(.date, .event, .note_count) { float: none; width: auto; min-width: 0; }
+      .enpl-ticket-page .gb_event_list > ul > li > .date > p:first-child {
         margin: 0 0 9px; padding: 0; font-size: 16px; font-weight: 400;
         line-height: 1.7; font-variant-numeric: tabular-nums;
       }
-      .enpl-ticket-page .enpl-event-row > .date > p + p { margin: 0; padding: 0; }
-      .enpl-ticket-page .enpl-event-row > .date img { display: block; width: 110px; max-width: 100%; height: auto; box-sizing: border-box; }
-      .enpl-ticket-page .enpl-event-row > .event h4 { margin-top: 0; }
-      .enpl-ticket-page .enpl-event-row > .event h4 a { font-size: 18px; line-height: 1.65; }
+      .enpl-ticket-page .gb_event_list > ul > li > .date > p + p { margin: 0; padding: 0; }
+      .enpl-ticket-page .gb_event_list > ul > li > .date img { display: block; width: 110px; max-width: 100%; height: auto; box-sizing: border-box; }
+      .enpl-ticket-page .gb_event_list > ul > li > .event h4 { margin-top: 0; }
+      .enpl-ticket-page .gb_event_list > ul > li > .event h4 a { font-size: 18px; line-height: 1.65; }
       .enpl-ticket-page .gb_event_list .place .s > p:empty { display: none; }
-      .enpl-ticket-page .enpl-event-row > .note_count { margin: 0; }
-      .enpl-ticket-page .enpl-event-row > .note_count p { width: auto; margin: 0; padding: 6px; font-size: 24px; line-height: 1.5; }
-      .enpl-ticket-page .enpl-event-row::before, .enpl-ticket-page .enpl-event-row::after { display: none; }
+      .enpl-ticket-page .gb_event_list > ul > li > .note_count { margin: 0; }
+      .enpl-ticket-page .gb_event_list > ul > li > .note_count p { width: auto; margin: 0; padding: 6px; font-size: 24px; line-height: 1.5; }
+      .enpl-ticket-page .gb_event_list > ul > li::before, .enpl-ticket-page .gb_event_list > ul > li::after { display: none; }
       .enpl-ticket-page .enpl-date-search-link { margin-left: 4px; font-size: 13px; font-weight: 400; }
       @media (max-width: 767px) {
-        .enpl-ticket-page .enpl-event-row { grid-template-columns: 140px minmax(0, 1fr) 52px; gap: 12px; }
+        .enpl-ticket-page .gb_event_list > ul > li:has(> .date):has(> .event) { grid-template-columns: 140px minmax(0, 1fr) 52px; gap: 12px; }
       }
       .enpl-ticket-page .enpl-profile-actors .enpl-participation-count { font-size: 14px; font-weight: 400; }
       .enpl-ticket-page :is(.enpl-profile-scale-note, .enpl-schedule-note, .enpl-schedule-meta, .enpl-schedule-gap) { font-size: 13px; line-height: 1.75; color: #6c6255; }
@@ -1899,86 +1895,13 @@
       @media (prefers-contrast: more) { .enpl-ticket-page.enpl-pop-page :is(.gb_subtitle, .enpl-personal, .enpl-profile-actors, .enpl-schedule-day) { border: 1px solid #66738b; } }
 
 
-      /* Analyzer-inspired lists: quiet surfaces, clear dates, and restrained blue accents. */
-      body.enpl-ticket-page.enpl-analyzer-page {
+      /* Analyzer styling is limited to the planned-event itinerary. */
+      .enpl-analyzer-page .enpl-schedule {
         --enpl-analyzer-accent: #5b8def;
         --enpl-analyzer-strong: #3b6fdf;
-        --enpl-analyzer-muted: #888;
+        --enpl-analyzer-muted: #777;
         --enpl-analyzer-border: #e5e5e5;
-        --enpl-font-heading: var(--enpl-font-body);
-        color: #111;
-        background: #f5f5f7;
       }
-      .enpl-ticket-page.enpl-analyzer-page a { color: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page .navbar-inner { background: #2c3e50; border-bottom: 0; box-shadow: none; }
-      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > li > a { color: #fff; }
-      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > li > a:hover { color: #fff; background: rgba(255, 255, 255, .1); }
-      .enpl-ticket-page.enpl-analyzer-page .navbar .nav > .active > a { color: #fff; background: rgba(91, 141, 239, .18); border-bottom: 2px solid var(--enpl-analyzer-accent); }
-      .enpl-ticket-page.enpl-analyzer-page .navbar .enpl-theme-picker { color: #fff; }
-      .enpl-ticket-page.enpl-analyzer-page :is(.span8.page, .span4.page) { box-sizing: border-box; border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; background: #fff; box-shadow: none; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_subtitle { margin: 0; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--enpl-analyzer-border); color: #111; background: #fff; text-indent: 0; font-size: 16px; font-weight: 600; letter-spacing: 0; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li { border-bottom-color: var(--enpl-analyzer-border); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row {
-        grid-template-columns: 104px minmax(0, 1fr) 48px;
-        gap: 12px;
-        padding: 12px !important;
-        border-bottom: 1px solid var(--enpl-analyzer-border);
-        background: #fff;
-      }
-      .enpl-ticket-page.enpl-analyzer-page.enpl-compact-enabled .enpl-event-row > .date img { display: none; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .date > p:first-child {
-        margin-bottom: 8px;
-        color: #555;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event h4 { margin-bottom: 4px; line-height: 1.5; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event h4 a { font-size: 15px; line-height: 1.5; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event .place { margin: 3px 0; color: #666; font-size: 12px; line-height: 1.55; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event .actor { margin-top: 6px; color: #666; font-size: 12px; line-height: 1.6; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count { padding-top: 1px; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p {
-        padding: 3px 7px;
-        border: 0;
-        border-radius: 999px;
-        color: var(--enpl-analyzer-strong);
-        background: #eef3ff;
-        box-shadow: none;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p.enpl-note-count-quiet { color: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p.enpl-note-count-warm { color: #a86a12; background: #fff5dc; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p.enpl-note-count-hot { color: #c7443a; background: #fff0ee; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p.enpl-note-count-very-hot { color: #b83235; background: #ffe9e8; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event h4 a { color: #111; font-size: 15px; font-weight: 600; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event h4 a:hover { color: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .event .place,
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list .actor > ul > li:not(.enpl-followed-actor) > a { color: #666; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-followed-actor > a { color: var(--enpl-metal-ink); }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li > .date { padding: 0; background: transparent; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_event_list > ul > li > .date > p:first-child { font-weight: 600; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_users_side_profile,
-      .enpl-ticket-page.enpl-analyzer-page .enpl-profile-actors { border-color: var(--enpl-analyzer-border); border-radius: 12px; background: #fff; box-shadow: none; }
-      .enpl-ticket-page.enpl-analyzer-page .gb_score_table { border-color: var(--enpl-analyzer-border); border-radius: 12px; background: #f5f5f7; box-shadow: none; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal { border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; color: #111; background: #fff; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-summary,
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal :is(h2, h3) { color: #2c3e50; }
-      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-note, .enpl-schedule-note, .enpl-profile-scale-note, .enpl-recap-months > div) { color: var(--enpl-analyzer-muted); }
-      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-button, .enpl-interest-sort-button, .enpl-schedule-date-select),
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal :is(input[type="month"], select) { border-color: var(--enpl-analyzer-border); border-radius: 8px; color: #344352; background: #fff; }
-      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-button, .enpl-interest-sort-button):hover:not(:disabled) { border-color: #b6c9ef; color: var(--enpl-analyzer-strong); background: #f2f6ff; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-tabs [aria-pressed="true"],
-      .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-controls .enpl-interest-sort-button[aria-pressed="true"] { border-color: var(--enpl-analyzer-strong); color: #fff; background: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-stats > div { border-color: var(--enpl-analyzer-border); border-radius: 8px; background: #fff; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-personal-stats strong { color: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-recap-bar { background: var(--enpl-analyzer-accent); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-day { border-radius: 8px; color: #555; background: #f5f5f7; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-busy { color: var(--enpl-analyzer-strong); background: #eaf1ff; }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-today { border-color: var(--enpl-analyzer-accent); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-calendar-day[aria-pressed="true"] { outline-color: var(--enpl-analyzer-strong); }
-      .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-event, .enpl-recap-ranking > a) { border-color: var(--enpl-analyzer-border); }
-      .enpl-ticket-page.enpl-analyzer-page .enpl-milestone-card { border-color: var(--enpl-analyzer-border); border-radius: 8px; background: #fff; }
       .enpl-ticket-page.enpl-analyzer-page .enpl-schedule { color: #111; }
       .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day { margin-bottom: 12px; border: 1px solid var(--enpl-analyzer-border); border-radius: 12px; background: #fff; overflow: hidden; }
       .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day-header { padding: 12px; border-bottom: 1px solid var(--enpl-analyzer-border); background: #fff; }
@@ -2010,24 +1933,15 @@
       .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap::after { display: none; }
       .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-overlap { border-left: 3px solid #d5a14d; color: #795b2d; background: #fff8ea; }
       .enpl-ticket-page.enpl-analyzer-page :is(.enpl-date-search-link, .enpl-venue-link) { border-color: #d7e3fa; border-radius: 6px; color: var(--enpl-analyzer-strong); background: #f2f6ff; }
-      @media (hover: hover) {
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row:hover { background: #f8faff; }
-      }
       @media (hover: hover) { .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-row:hover { background: #f8faff; } }
       @media (max-width: 600px) {
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row { grid-template-columns: 76px minmax(0, 1fr) 40px; gap: 8px; padding: 10px 8px !important; }
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .date > p:first-child { font-size: 11px; overflow-wrap: anywhere; }
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event h4 a { font-size: 14px; }
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event .place,
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .event .actor { font-size: 11px; }
-        .enpl-ticket-page.enpl-analyzer-page .enpl-event-row > .note_count p { padding: 2px 5px; font-size: 11px; }
         .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-row { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding: 12px; }
         .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-poster { display: none; }
         .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-gap { padding-left: 78px; }
       }
       @media (prefers-contrast: more) {
-        .enpl-ticket-page.enpl-analyzer-page :is(.gb_subtitle, .enpl-personal, .enpl-profile-actors, .enpl-schedule-day) { border-color: #555; }
-        .enpl-ticket-page.enpl-analyzer-page :is(.enpl-personal-note, .enpl-schedule-note, .enpl-schedule-meta, .enpl-schedule-gap) { color: #555; }
+        .enpl-ticket-page.enpl-analyzer-page .enpl-schedule-day { border-color: #555; }
+        .enpl-ticket-page.enpl-analyzer-page :is(.enpl-schedule-note, .enpl-schedule-meta, .enpl-schedule-gap) { color: #555; }
       }
 
     `);
